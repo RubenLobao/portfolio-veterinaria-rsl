@@ -1,0 +1,29 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Editar Agendamento — Rebeca Lobão{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="auth-card auth-card-wide">
+    <h1>Editar Agendamento</h1>
+    <p class="modal-sub">#{{ booking.pk }} · criado em {{ booking.created_at|date:"d/m/Y H:i" }}</p>
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {% for field in form %}
+      <label>
+        <span>{{ field.label }}</span>
+        {{ field }}
+        {% for error in field.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </label>
+      {% endfor %}
+      {% for error in form.non_field_errors %}
+      <p class="form-error">{{ error }}</p>
+      {% endfor %}
+      <button type="submit" class="btn btn-book btn-full">Salvar alterações</button>
+      <a class="btn btn-cancel" href="{% url 'panel' %}">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

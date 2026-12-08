@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Rebeca Lobão — Médica Veterinária{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23a1866b'%3E%3Cellipse cx='32' cy='42' rx='14' ry='11'/%3E%3Ccircle cx='14' cy='26' r='8'/%3E%3Ccircle cx='26' cy='15' r='8'/%3E%3Ccircle cx='38' cy='15' r='8'/%3E%3Ccircle cx='50' cy='26' r='8'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/styles.css' %}">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="paw" viewBox="0 0 64 64">
+        <ellipse cx="32" cy="42" rx="14" ry="11"/>
+        <circle cx="14" cy="26" r="8"/>
+        <circle cx="26" cy="15" r="8"/>
+        <circle cx="38" cy="15" r="8"/>
+        <circle cx="50" cy="26" r="8"/>
+      </symbol>
+      <symbol id="icon-google" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'home' %}">
+        <svg class="brand-paw"><use href="#paw"/></svg>
+        <span>Rebeca Lobão</span>
+      </a>
+      {% include 'portfolio/_auth.html' %}
+    </div>
+  </header>
+
+  <main class="page">
+    {% if messages %}
+    <div class="container messages">
+      {% for message in messages %}
+      <p class="message message-{{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; {% now "Y" %} Rebeca Lobão · Médica Veterinária. Todos os direitos reservados.</p>
+      <a class="footer-home" href="{% url 'home' %}">Voltar ao site</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Painel de Agendamentos — Rebeca Lobão{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="panel-head">
+    <h1>Painel de Agendamentos</h1>
+    <a class="btn btn-book" href="{% url 'panel_export' %}">Exportar CSV</a>
+  </div>
+  <p class="panel-count">{{ bookings|length }} agendamento(s) registrado(s). O arquivo exportado contém apenas dados de agendamento.</p>
+  {% if bookings %}
+  <div class="table-wrap">
+    <table class="panel-table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Hora</th>
+          <th>Tutor</th>
+          <th>Pet</th>
+          <th>Serviço</th>
+          <th>Descrição</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for booking in bookings %}
+        <tr>
+          <td>{{ booking.date|date:"d/m/Y" }}</td>
+          <td>{{ booking.time|time:"H:i" }}</td>
+          <td>{{ booking.owner }}</td>
+          <td>{{ booking.pet }}</td>
+          <td>{{ booking.service }}</td>
+          <td class="cell-desc">{{ booking.description|default:"—" }}</td>
+          <td class="cell-actions">
+            <a href="{% url 'panel_edit' booking.pk %}">Editar</a>
+            <form method="post" action="{% url 'panel_delete' booking.pk %}">
+              {% csrf_token %}
+              <button type="submit">Excluir</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="no-results">Nenhum agendamento registrado.</p>
+  {% endif %}
+</div>
+{% endblock %}

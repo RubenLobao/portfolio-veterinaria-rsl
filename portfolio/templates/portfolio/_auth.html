@@ -1,0 +1,15 @@
+{% if user.is_authenticated %}
+<div class="header-user">
+  <a class="header-panel" href="{% url 'client_signup' %}">Meus dados</a>
+  {% if user.is_staff %}<a class="header-panel" href="{% url 'panel' %}">Painel</a>{% endif %}
+  <span class="header-username">{{ user.first_name|default:user.username }}</span>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="header-logout">Sair</button>
+  </form>
+</div>
+{% else %}
+{% if request.resolver_match.url_name != 'login' and request.resolver_match.url_name != 'client_signup' %}
+<a class="btn btn-book btn-login" href="{% url 'login' %}">Entrar</a>
+{% endif %}
+{% endif %}

@@ -1,0 +1,49 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}{% if profile %}Meus dados{% else %}Cadastro{% endif %} — Rebeca Lobão{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="auth-card auth-card-wide">
+    <h1>{% if profile %}Meus dados{% else %}Criar conta{% endif %}</h1>
+    <p class="modal-sub">
+      {% if profile %}
+      Atualize seus dados de cliente.
+      {% else %}
+      Crie sua conta e informe seus dados para agendar atendimentos.
+      {% endif %}
+    </p>
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {% if account_form %}
+      {% for field in account_form %}
+      <label>
+        <span>{{ field.label }}</span>
+        {{ field }}
+        {% for error in field.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </label>
+      {% endfor %}
+      <div class="auth-divider"><span>dados do cliente</span></div>
+      {% endif %}
+      {% for field in client_form %}
+      <label>
+        <span>{{ field.label }}</span>
+        {{ field }}
+        {% for error in field.errors %}
+        <p class="form-error">{{ error }}</p>
+        {% endfor %}
+      </label>
+      {% endfor %}
+      {% for error in client_form.non_field_errors %}
+      <p class="form-error">{{ error }}</p>
+      {% endfor %}
+      <button type="submit" class="btn btn-book btn-full">
+        {% if profile %}Salvar dados{% else %}Criar conta{% endif %}
+      </button>
+      <a class="btn btn-cancel" href="{% url 'home' %}">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

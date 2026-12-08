@@ -1,0 +1,34 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Entrar — Rebeca Lobão{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="auth-card">
+    <h1>Entrar</h1>
+    <p class="modal-sub">Acesse para acompanhar ou gerenciar agendamentos.</p>
+    {% if form.errors %}
+    <p class="form-error">Usuário ou senha inválidos.</p>
+    {% endif %}
+    <form method="post" action="{% url 'login' %}" class="auth-form">
+      {% csrf_token %}
+      <label>
+        <span>Usuário</span>
+        <input type="text" name="username" required autofocus autocomplete="username">
+      </label>
+      <label>
+        <span>Senha</span>
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn-book btn-full">Entrar</button>
+    </form>
+    <div class="auth-divider"><span>ou</span></div>
+    <a class="btn btn-google" href="{% url 'google_login' %}">
+      <svg class="google-icon"><use href="#icon-google"/></svg>
+      Entrar com Google
+    </a>
+    <p class="auth-alt">Não tem conta? <a href="{% url 'client_signup' %}">Cadastre-se</a></p>
+  </div>
+</div>
+{% endblock %}
